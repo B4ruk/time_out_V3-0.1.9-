@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Limite de Tempo",
+  "version": "0.1.6",
+  "description": "Limita o tempo de navegação em páginas específicas e redireciona",
+  "permissions": ["tabs", "storage", "scripting", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "48": "icon.png"
+  }
+}
